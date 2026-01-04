@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>حقيبة مسلم - أسماء الله الحسنى</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="query.css">
+    <style>
+        /* إضافة مؤقت لاخفاء الشاشة الرئيسية */
+        #mainGameContainer {
+            display: none;
+            animation: fadeIn 0.8s ease-out;
+        }
+        
+        /* شاشة البداية مع الحديث */
+        #startScreen {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            animation: fadeIn 1s ease-out;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+    
+    <!-- ================== شاشة البداية ================== -->
+    <div id="startScreen">
+        <div class="hadith-container">
+            <div class="hadith-header">
+                <i class="icon-star">✦</i>
+                <h2>حديث شريف</h2>
+                <i class="icon-star">✦</i>
+            </div>
+            
+            <div class="hadith-content">
+                <div class="quote-mark right">"</div>
+                <div class="quote-mark left">"</div>
+                
+                <p class="game-hadith">
+                    قال رسول الله صلى الله عليه وسلم: 
+                    <span class="highlight-text">
+                        "إنَّ لله تعالى تسعةً وتسعين اسمًا، مائةً إلا واحدًا، من أحصاها دخل الجنة"
+                    </span>
+                </p>
+                
+                <div class="hadith-reference">
+                    <i class="icon-book">📖</i>
+                    <span>رواه البخاري ومسلم</span>
+                </div>
+            </div>
+            
+            <div class="hadith-footer">
+                <!-- تعديل هنا: استبدال العداد بزر ابدأ اللعبة -->
+                <button id="startGameButton" class="counter" style="
+                    background: #f1c40f;
+                    color: #0c3b2e;
+                    padding: 18px 40px;
+                    border-radius: 50px;
+                    display: flex;
+                    align-items: center;
+                    gap: 15px;
+                    font-weight: bold;
+                    font-size: 1.5rem;
+                    border: none;
+                    cursor: pointer;
+                    box-shadow: 0 8px 25px rgba(241, 196, 15, 0.5);
+                    transition: all 0.3s ease;
+                    animation: bounce 3s infinite;
+                ">
+                    <i class="fas fa-play-circle" style="font-size: 1.8rem;"></i>
+                    <span>ابدأ اللعبة </span>
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- ================== اللعبة الرئيسية ================== -->
+    <div id="mainGameContainer">
+        <div class="game-container">
+            <header class="game-header">
+                <button class="back-btn" id="backBtn">
+                    <i class="fas fa-arrow-right"></i>
+                    العودة للألعاب
+                </button>
+                
+                <div class="game-title">
+                    <i class="fas fa-star-and-crescent"></i>
+                    أسماء الله الحسنى
+                    <i class="fas fa-star-and-crescent"></i>
+                </div>
+                
+                <p class="game-subtitle">
+                    العب وتعلم أسماء الله الحسنى ومعانيها من خلال مطابقة البطاقات
+                </p>
+                
+                <!-- إزالة الحديث من هنا -->
+                <!-- قسم التحدي -->
+                <div class="challenge-settings" id="challengeSettingsModal">
+                    <h3><i class="fas fa-stopwatch"></i> تحدى نفسك</h3>
+                    <div class="time-challenge">
+                        <label for="timeLimit">
+                            <i class="fas fa-clock"></i>
+                            حدد وقت التحدي (دقائق):
+                        </label>
+                        <div class="challenge-inputs">
+                            <input type="number" id="timeLimit" min="1" max="60" value="5" placeholder="5">
+                            <span>دقيقة</span>
+                            <button class="btn btn-small" id="setChallengeBtn">
+                                <i class="fas fa-play-circle"></i>
+                                تعيين التحدي
+                            </button>
+                        </div>
+                        <div class="challenge-info" id="challengeInfo">
+                            <i class="fas fa-info-circle"></i>
+                            <span>ستتوقف اللعبة عند انتهاء الوقت المحدد</span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <div class="game-stats">
+                <div class="stat">
+                    <i class="fas fa-clock"></i>
+                    <span>الوقت: <span id="timer">00:00</span></span>
+                </div>
+                
+                <div class="challenge-status" id="challengeStat">
+                    <i class="fas fa-stopwatch"></i>
+                    <span>التحدي: <span id="challengeStatus">غير مفعل</span></span>
+                </div>
+
+                <div class="points-display">
+                    <i class="fas fa-coins"></i>
+                    <span id="currentPoints">0</span> <span>نقطة</span>
+                </div>
+
+                <div class="stat">
+                    <i class="fas fa-sync-alt"></i>
+                    <span>المحاولات: <span id="attempts">0</span></span>
+                </div>
+                
+                <div class="stat">
+                    <i class="fas fa-check-circle"></i>
+                    <span>البطاقات المطابقة: <span id="matchedCards">0</span>/<span id="totalCards">0</span></span>
+                </div>
+            </div>
+            
+            <div class="game-content">
+                <div class="game-info">
+                    <h3><i class="fas fa-info-circle"></i> طريقة اللعب</h3>
+                    <div class="game-instructions">
+                        <div class="instruction">
+                            <i class="fas fa-hand-point-up"></i>
+                            <span>انقر على بطاقة لتقليبها ورؤية محتواها</span>
+                        </div>
+                        <div class="instruction">
+                            <i class="fas fa-exchange-alt"></i>
+                            <span>ابحث عن البطاقة المطابقة (الاسم + المعنى)</span>
+                        </div>
+                        <div class="instruction">
+                            <i class="fas fa-trophy"></i>
+                            <span>اطابق جميع البطاقات لإنهاء اللعبة</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="cards-grid" id="cardsGrid">
+                    <!-- سيتم إضافة البطاقات هنا بواسطة JavaScript -->
+                </div>
+                
+                <div class="controls">
+                    <button class="btn btn-primary" id="startBtn">
+                        <i class="fas fa-play"></i>
+                        بدء اللعبة
+                    </button>
+                    <button class="btn btn-secondary" id="resetBtn" disabled>
+                        <i class="fas fa-redo"></i>
+                        إعادة تشغيل
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- نافذة إكمال اللعبة -->
+        <div class="game-completed" id="gameCompleted">
+            <div class="completion-modal">
+                <div class="completion-icon">
+                    <i class="fas fa-trophy"></i>
+                </div>
+                
+                <h2>أحسنت!</h2>
+                <p>لقد أكملت مطابقة جميع أسماء الله الحسنى بنجاح</p>
+                
+                <div class="points-details">
+                    <h4>تفاصيل النقاط:</h4>
+                    <div class="point-item">
+                        <i class="fas fa-check-circle"></i>
+                        <span id="pairsPoints">0 نقطة</span>
+                    </div>
+                    <div class="point-item">
+                        <i class="fas fa-medal"></i>
+                        <span id="levelPoints">0 نقطة</span>
+                    </div>
+                    <div class="point-item">
+                        <i class="fas fa-gift"></i>
+                        <span id="bonusPoints">0 نقطة</span>
+                    </div>
+                </div>
+                
+                <div class="points-earned">
+                    <i class="fas fa-coins"></i>
+                    <span>كسبت <strong id="earnedPoints">0</strong> نقطة</span>
+                </div>
+                
+                <div class="completion-btns">
+                    <button class="btn btn-primary" id="playAgainBtn">
+                        <i class="fas fa-redo"></i>
+                        العب مرة أخرى
+                    </button>
+                    <button class="btn btn-secondary" id="returnToGamesBtn">
+                        <i class="fas fa-home"></i>
+                        العودة للألعاب
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+    <script>
+        // كود التحكم في شاشة البداية
+        document.addEventListener('DOMContentLoaded', function() {
+            const startScreen = document.getElementById('startScreen');
+            const mainGameContainer = document.getElementById('mainGameContainer');
+            const startGameButton = document.getElementById('startGameButton');
+            const gameStartBtn = document.getElementById('startBtn');
+            
+            // زر ابدأ اللعبة في شاشة الحديث
+            startGameButton.addEventListener('click', function() {
+                // إخفاء شاشة الحديث
+                startScreen.style.display = 'none';
+                
+                // إظهار اللعبة الرئيسية
+                mainGameContainer.style.display = 'block';
+                
+                // بدء اللعبة تلقائياً
+                setTimeout(function() {
+                    if (typeof startGame === 'function') {
+                        startGame();
+                    } else if (gameStartBtn) {
+                        gameStartBtn.click();
+                    }
+                }, 500);
+            });
+            
+            // زر العودة من اللعبة إلى شاشة الحديث
+            const backBtn = document.getElementById('backBtn');
+            if (backBtn) {
+                backBtn.addEventListener('click', function() {
+                    // إخفاء اللعبة
+                    mainGameContainer.style.display = 'none';
+                    
+                    // إظهار شاشة الحديث
+                    startScreen.style.display = 'flex';
+                    
+                    // إعادة تعيين اللعبة إذا كان هناك دالة resetGame
+                    if (typeof resetGame === 'function') {
+                        resetGame();
+                    }
+                });
+            }
+            
+            // زر العب مرة أخرى في نافذة الإكمال
+            const playAgainBtn = document.getElementById('playAgainBtn');
+            if (playAgainBtn) {
+                playAgainBtn.addEventListener('click', function() {
+                    // إخفاء نافذة الإكمال
+                    document.getElementById('gameCompleted').style.display = 'none';
+                    
+                    // إعادة تعيين اللعبة
+                    if (typeof resetGame === 'function') {
+                        resetGame();
+                    }
+                    
+                    // بدء اللعبة الجديدة
+                    if (typeof startGame === 'function') {
+                        startGame();
+                    } else if (gameStartBtn) {
+                        gameStartBtn.click();
+                    }
+                });
+            }
+            
+            // زر العودة للألعاب في نافذة الإكمال
+            const returnToGamesBtn = document.getElementById('returnToGamesBtn');
+            if (returnToGamesBtn) {
+                returnToGamesBtn.addEventListener('click', function() {
+                    // إخفاء اللعبة ونافذة الإكمال
+                    mainGameContainer.style.display = 'none';
+                    document.getElementById('gameCompleted').style.display = 'none';
+                    
+                    // إظهار شاشة الحديث
+                    startScreen.style.display = 'flex';
+                });
+            }
+        });
+    </script>
+</body>
+</html>

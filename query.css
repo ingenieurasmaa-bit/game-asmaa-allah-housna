@@ -1,0 +1,90 @@
+
+/* =========================
+   🔥 تحسين شامل لشكل اللعبة على الهواتف
+   ========================= */
+@media (max-width: 900px) {
+
+    /* الغاء المسافة الكبيرة يمين الشبكة */
+    .cards-grid {
+        margin: 0 auto ;
+        grid-template-columns: repeat(2, 1fr) !important;
+    }
+
+    /* تصغير البطاقات لتناسب الشاشة */
+    .card {
+        width: 155px !important;
+        height: 210px !important;
+    }
+
+    .card-front h3 {
+        font-size: 1.2rem !important;
+    }
+
+    .card-name {
+        font-size: 1.1rem !important;
+    }
+
+    .card-meaning {
+        font-size: 0.9rem !important;
+        padding: 0 5px;
+    }
+
+    /* تصغير الهيدر */
+    
+
+    .game-title {
+        font-size: 1.4rem !important;
+    }
+
+    .game-subtitle {
+        font-size: 0.9rem !important;
+        padding: 0 10px;
+    }
+
+    /* تنسيق الإحصائيات */
+    .game-stats {
+        flex-direction: column;
+        gap: 8px;
+        padding: 10px;
+    }
+
+    .stat, .points-display {
+        width: 100%;
+        justify-content: center;
+        font-size: 0.9rem !important;
+        padding: 8px 0;
+    }
+
+    /* الأزرار */
+    .controls {
+        flex-direction: column !important;
+        gap: 12px;
+    }
+
+    .btn {
+        width: 100%;
+        font-size: 1rem !important;
+        padding: 12px !important;
+    }
+
+    /* حديث البداية */
+
+    
+
+
+    #startScreen .hadith-container {
+        padding: 20px !important;
+        width: 95% !important;
+    }
+
+  
+#startScreen .game-hadith,.highlight-text {
+    font-size: 1rem  !important;
+}
+    #startGameButton {
+        padding: 14px 20px !important;
+        font-size: 1.3rem !important;
+        flex-direction: row !important;
+        gap: 8px !important;
+    }
+}

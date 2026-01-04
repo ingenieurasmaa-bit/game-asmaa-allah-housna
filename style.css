@@ -1,0 +1,1030 @@
+:root {
+    --primary-color: #3e5a66;
+    --secondary-color: #192d4d;
+    --primary-btn: #2E7D32;
+    --secondary-btn: #4CAF50;
+    --accent-color: #FFD54F;
+    --light-bg: #f8f9fa;
+    --card-bg: #ffffff;
+    --text-color: #333;
+    --shadow: 0 0.25rem 0.75rem rgba(0,0,0,0.1);
+    --transition: all 0.3s ease;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #1a5f23 0%, #2E7D32 50%, #4CAF50 100%);
+    color: var(--text-color);
+    min-height: 100vh;
+    padding: 1.25rem;
+}
+
+/* ============ شاشة البداية ============ */
+#startScreen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #0c1f2e 0%, #1a3b5c 100%);
+    z-index: 9999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 1.25rem;
+}
+
+#startScreen .hadith-container {
+    max-width: 50rem;
+    width: 90%;
+    margin: 0;
+    padding: 2.5rem;
+    box-shadow: 0 1.25rem 3.125rem rgba(0, 0, 0, 0.4);
+    border-width: 0.1875rem;
+}
+
+#startScreen .hadith-header h2 {
+    font-size: 2.2rem;
+}
+
+#startScreen .game-hadith {
+    font-size: 1.6rem;
+}
+
+#startScreen .highlight-text {
+    font-size: 1.8rem;
+    padding: 0.625rem 1.25rem;
+    margin: 0.9375rem 0;
+}
+
+#startGameButton {
+    background: linear-gradient(135deg, #f1c40f 0%, #f39c12 100%);
+    color: #285548;
+    border: none;
+    padding: 1.25rem 3.125rem;
+    border-radius: 3.75rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.25rem;
+    margin-top: 1.875rem;
+    font-weight: bold;
+    font-size: 1.8rem;
+    transition: var(--transition);
+    animation: bounce 3s infinite;
+    box-shadow: 0 0.625rem 1.875rem rgba(241, 196, 15, 0.6);
+}
+
+#startGameButton:hover {
+    transform: translateY(-0.3125rem);
+    box-shadow: 0 0.9375rem 2.5rem rgba(241, 196, 15, 0.8);
+    background: linear-gradient(135deg, #f39c12 0%, #f1c40f 100%);
+}
+
+#startGameButton:active {
+    transform: translateY(0);
+}
+
+#startGameButton i {
+    font-size: 2rem;
+}
+
+.game-container {
+    max-width: 75rem;
+    margin: 0 auto;
+    background-color: rgba(255, 255, 255, 0.95);
+    border-radius: 1.25rem;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+}
+
+.game-header {
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    color: white;
+    padding: 1.5625rem;
+    text-align: center;
+    position: relative;
+}
+
+.back-btn {
+    background-color: #FF9800;
+    color: white;
+    border: none;
+    padding: 0.5rem 1rem;
+    border-radius: 1.25rem;
+    cursor: pointer;
+    font-size: 0.95rem;
+    display: flex;
+    align-items: center;
+    gap: 0.375rem;
+    transition: var(--transition);
+}
+
+.back-btn:hover {
+    background-color: #F57C00;
+    transform: translateY(-0.125rem);
+}
+
+.game-title {
+    font-size: 2.2rem;
+    margin-bottom: 0.625rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.9375rem;
+}
+
+.game-subtitle {
+    font-size: 1.1rem;
+    opacity: 0.9;
+    max-width: 37.5rem;
+    margin: 0 auto;
+}
+
+.game-stats {
+    display: flex;
+    justify-content: space-between;
+    background-color: var(--light-bg);
+    padding: 0.9375rem 1.5625rem;
+    border-bottom: 0.125rem solid #e0e0e0;
+}
+
+.stat {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    font-size: 1.1rem;
+}
+
+.stat i {
+    color: var(--primary-color);
+    font-size: 1.3rem;
+}
+
+.game-content {
+    padding: 5%;
+    min-height: 37.5rem;
+}
+
+.game-info {
+    background-color: #e8f5e9;
+    border-radius: 0.75rem;
+    padding: 1.25rem;
+    margin-bottom: 1.875rem;
+    border-right: 0.3125rem solid var(--accent-color);
+}
+
+.game-info h3 {
+    color: var(--primary-color);
+    margin-bottom: 0.9375rem;
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+}
+
+.game-instructions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.9375rem;
+}
+
+.instruction {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    background-color: white;
+    padding: 0.625rem 0.9375rem;
+    border-radius: 0.5rem;
+    flex: 1;
+    min-width: 15.625rem;
+}
+
+.instruction i {
+    color: var(--secondary-color);
+    font-size: 1.2rem;
+}
+
+.cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(9.375rem, 1fr));
+    gap: 1.25rem;
+    margin-top: 1.875rem;
+    margin-right: 2.1875rem;
+}
+
+.card {
+    height: 18.75rem;
+    width: 12.5rem;
+    perspective: 62.5rem;
+    cursor: pointer;
+  margin: 0 auto;
+}
+
+.card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    text-align: center;
+    transition: transform 0.8s;
+    transform-style: preserve-3d;
+    border-radius: 0.75rem;
+    box-shadow: 0 0.375rem 0.9375rem rgba(0,0,0,0.1);
+}
+
+.card.flipped .card-inner {
+    transform: rotateY(180deg);
+}
+
+.card.matched .card-inner {
+    transform: rotateY(180deg);
+    box-shadow: 0 0 0.9375rem var(--accent-color);
+}
+
+.card-front, .card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+    border-radius: 0.75rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 1.25rem;
+}
+
+.card-front {
+    background-image: url(./صورة/photo_5895216504008019067_y.jpg);
+    background-size: cover;
+}
+
+.card-front i {
+    font-size: 3rem;
+    margin-bottom: 0.9375rem;
+    opacity: 0.9;
+    display: none;
+}
+
+.card-front h3 {
+    font-size: 1.4rem;
+    color: #bd9f47;
+    margin-top: 6.5rem;
+}
+
+.card-back {
+    background-color: var(--card-bg);
+    color: var(--text-color);
+    transform: rotateY(180deg);
+    border: 0.125rem solid var(--secondary-color);
+}
+
+.card-name {
+    color: var(--primary-color);
+    font-size: 1.5rem;
+    font-weight: bold;
+    margin-bottom: 0.9375rem;
+}
+
+.card-meaning {
+    font-size: 1rem;
+    line-height: 1.4;
+}
+
+.controls {
+    display: flex;
+    justify-content: center;
+    gap: 1.25rem;
+    margin-top: 2.5rem;
+}
+
+.btn {
+    padding: 0.9375rem 1.875rem;
+    border: none;
+    border-radius: 3.125rem;
+    font-size: 1.1rem;
+    font-weight: bold;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    transition: var(--transition);
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--primary-btn), var(--secondary-btn));
+    color: white;
+}
+
+.btn-secondary {
+    background: linear-gradient(135deg, #757575, #9e9e9e);
+    color: white;
+}
+
+.btn:hover {
+    transform: translateY(-0.1875rem);
+    box-shadow: 0 0.375rem 0.9375rem rgba(0,0,0,0.2);
+}
+
+.btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.btn:disabled:hover {
+    transform: none;
+    box-shadow: none;
+}
+
+.game-completed {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.8);
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+}
+
+.completion-modal {
+    background: white;
+    border-radius: 1.25rem;
+    padding: 2.5rem;
+    max-width: 31.25rem;
+    width: 90%;
+    max-height: 90vh; /* ارتفاع أقصى 90% من ارتفاع الشاشة */
+    height: auto; /* ارتفاع تلقائي */
+    text-align: center;
+    animation: popIn 0.5s;
+    overflow-y: auto; /* إضافة التمرير العمودي */
+    overflow-x: hidden; /* منع التمرير الأفقي */
+}
+
+/* إذا أردت تصميم أفضل للسكرول */
+.completion-modal::-webkit-scrollbar {
+    width: 8px;
+}
+
+.completion-modal::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 10px;
+}
+
+.completion-modal::-webkit-scrollbar-thumb {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: 10px;
+}
+
+.completion-modal::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+}
+
+@keyframes popIn {
+    0% { transform: scale(0.5); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+.completion-icon {
+    font-size: 5rem;
+    color: var(--accent-color);
+    margin-bottom: 1.25rem;
+}
+
+.completion-modal h2 {
+    color: var(--primary-color);
+    margin-bottom: 0.9375rem;
+    font-size: 2.2rem;
+}
+
+.completion-modal p {
+    font-size: 1.2rem;
+    margin-bottom: 1.5625rem;
+    color: #555;
+}
+
+.points-earned {
+    background: linear-gradient(135deg, #FFF9C4, #FFECB3);
+    padding: 0.9375rem;
+    border-radius: 0.75rem;
+    margin: 1.25rem 0;
+    font-size: 1.3rem;
+    color: #5D4037;
+}
+
+.completion-btns {
+    display: flex;
+    gap: 0.9375rem;
+    justify-content: center;
+    margin-top: 1.5625rem;
+}
+
+.level-stats {
+    display: flex;
+    justify-content: center;
+    gap: 1.25rem;
+    margin: 0.9375rem 0;
+}
+
+.stat-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: #f0f0f0;
+    padding: 0.5rem 0.9375rem;
+    border-radius: 0.5rem;
+    font-size: 0.9rem;
+}
+
+.stat-item i {
+    color: var(--primary-color);
+}
+
+.fas {
+    margin-top: 0.5rem;
+}
+
+.points-details {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 0.625rem;
+    padding: 0.9375rem;
+    margin: 0.9375rem 0;
+    text-align: right;
+}
+
+.points-details h4 {
+    margin-bottom: 0.625rem;
+    color: #ffd700;
+    font-size: 1.125rem;
+}
+
+.point-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.5rem;
+    padding: 0.5rem;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 0.3125rem;
+}
+
+.point-item i {
+    color: #ffd700;
+    margin-left: 0.625rem;
+}
+
+.point-item:last-child {
+    margin-bottom: 0;
+}
+
+.points-earned {
+    font-size: 1.5rem;
+    margin: 1.25rem 0;
+}
+
+.points-earned strong {
+    color: #ffd700;
+    font-size: 2rem;
+}
+
+.points-display {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #4a90e2, #2c3e50);
+    color: white;
+    padding: 0.5rem 0.9375rem;
+    border-radius: 1.25rem;
+    font-weight: bold;
+    margin-left: 0.625rem;
+}
+
+.points-display i {
+    margin-left: 0.3125rem;
+}
+
+/* نافذة إعدادات التحدي */
+.challenge-settings-modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+    animation: fadeIn 0.3s ease;
+}
+
+.challenge-settings-modal .modal-content {
+    background: linear-gradient(135deg, #1a237e, #283593);
+    border-radius: 1.25rem;
+    padding: 1.5625rem;
+    width: 90%;
+    max-width: 31.25rem;
+    box-shadow: 0 0.625rem 1.875rem rgba(0, 0, 0, 0.3);
+    border: 0.125rem solid #3949ab;
+    animation: slideIn 0.3s ease;
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.25rem;
+    padding-bottom: 0.9375rem;
+    border-bottom: 0.125rem solid #3949ab;
+}
+
+.modal-header h3 {
+    color: #bb86fc;
+    margin: 0;
+    font-size: 1.5rem;
+}
+
+.modal-header h3 i {
+    margin-left: 0.625rem;
+}
+
+.close-modal {
+    background: none;
+    border: none;
+    color: #bb86fc;
+    font-size: 1.5rem;
+    cursor: pointer;
+    transition: color 0.3s;
+    padding: 0.3125rem;
+    border-radius: 50%;
+    width: 2.5rem;
+    height: 2.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.close-modal:hover {
+    color: #ff4081;
+    background: rgba(187, 134, 252, 0.1);
+}
+
+.modal-body {
+    margin-bottom: 1.5625rem;
+}
+
+.modal-footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.9375rem;
+    margin-top: 1.25rem;
+}
+
+.modal-footer .btn {
+    flex: 1;
+    padding: 0.75rem;
+    font-size: 1.1rem;
+}
+
+#cancelChallengeBtn {
+    background: linear-gradient(135deg, #f44336, #e53935);
+}
+
+#cancelChallengeBtn:hover {
+    background: linear-gradient(135deg, #e53935, #d32f2f);
+}
+
+.challenge-timer {
+    position: fixed;
+    top: 1.25rem;
+    left: 1.25rem;
+    background: linear-gradient(135deg, #ff416c, #ff4b2b);
+    color: white;
+    padding: 0.75rem 1.25rem;
+    border-radius: 0.625rem;
+    font-weight: bold;
+    font-size: 1.125rem;
+    z-index: 1000;
+    box-shadow: 0 0.25rem 0.9375rem rgba(255, 75, 43, 0.4);
+    display: none;
+    animation: pulse 2s infinite;
+    min-width: 9.375rem;
+    text-align: center;
+}
+
+.challenge-timer i {
+    margin-left: 0.5rem;
+}
+
+.time-challenge label {
+    display: flex;
+    align-items: center;
+    color: #061014;
+    margin-bottom: 0.9375rem;
+    font-size: 1.2rem;
+}
+
+.time-challenge label i {
+    margin-left: 0.625rem;
+    color: #bb86fc;
+}
+
+.challenge-inputs {
+    display: flex;
+    gap: 0.625rem;
+    align-items: center;
+    margin-bottom: 0.9375rem;
+}
+
+.challenge-inputs input {
+    flex: 1;
+    padding: 0.75rem 0.9375rem;
+    border: 0.125rem solid #3949ab;
+    border-radius: 0.625rem;
+    background: rgba(255, 255, 255, 0.1);
+    color: #060714;
+    font-size: 1.2rem;
+    text-align: center;
+}
+
+.challenge-inputs input:focus {
+    outline: none;
+    border-color: #bb86fc;
+    box-shadow: 0 0 0.625rem rgba(187, 134, 252, 0.3);
+}
+
+.challenge-inputs span {
+    color: #bb86fc;
+    font-weight: bold;
+    min-width: 3.125rem;
+}
+
+.challenge-info {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    color: #040a0f;
+    font-size: 0.9rem;
+    padding: 0.625rem;
+    background: rgba(144, 202, 249, 0.1);
+    border-radius: 0.5rem;
+    border-right: 0.1875rem solid #90caf9;
+}
+
+.challenge-info i {
+    color: #90caf9;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-3.125rem);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.challenge-status {
+    cursor: pointer;
+    transition: var(--transition);
+    padding: 0.5rem 0.9375rem;
+    border-radius: 0.625rem;
+    background: rgba(41, 98, 255, 0.1);
+}
+
+.challenge-status:hover {
+    background: rgba(41, 98, 255, 0.2);
+    transform: translateY(-0.125rem);
+}
+
+.challenge-failed {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.9);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+}
+
+.challenge-failed-content {
+    background: linear-gradient(135deg, #1a1a2e, #16213e);
+    padding: 2.5rem;
+    border-radius: 1.25rem;
+    text-align: center;
+    max-width: 31.25rem;
+    width: 90%;
+    border: 0.1875rem solid #ff416c;
+    box-shadow: 0 0 1.875rem rgba(255, 65, 108, 0.5);
+}
+
+.challenge-failed-icon {
+    font-size: 3.75rem;
+    color: #ff416c;
+    margin-bottom: 1.25rem;
+}
+
+.challenge-failed h2 {
+    color: #ff416c;
+    margin-bottom: 0.9375rem;
+    font-size: 1.75rem;
+}
+
+.challenge-failed p {
+    color: #e2e8f0;
+    margin-bottom: 1.25rem;
+    font-size: 1.125rem;
+}
+
+.challenge-stats {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 0.625rem;
+    padding: 0.9375rem;
+    margin: 1.25rem 0;
+}
+
+.challenge-stats .stat-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.625rem;
+    padding: 0.5rem;
+}
+
+.challenge-stats .stat-item:last-child {
+    margin-bottom: 0;
+}
+
+.challenge-stats .stat-item i {
+    color: #ffd700;
+    margin-left: 0.625rem;
+}
+
+.challenge-btns {
+    display: flex;
+    gap: 0.9375rem;
+    justify-content: center;
+}
+
+.game-stats {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.9375rem;
+}
+
+.stat {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: rgba(255, 255, 255, 0.1);
+    padding: 0.5rem 0.9375rem;
+    border-radius: 1.25rem;
+    min-width: 7.5rem;
+    justify-content: center;
+}
+
+.challenge-status {
+    background: rgba(255, 193, 7, 0.1);
+    border: 0.0625rem solid rgba(255, 193, 7, 0.3);
+}
+
+.points-display {
+    background: linear-gradient(135deg, #4CAF50, #2E7D32);
+    color: white;
+    font-weight: bold;
+    font-size: 1.2rem;
+}
+
+.completion-modal {
+    max-width: 31.25rem;
+    width: 95%;
+    margin: 1.25rem;
+}
+
+.challenge-settings {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: white;
+    padding: 1.25rem;
+    border-radius: 0.9375rem;
+    box-shadow: 0 0.625rem 1.875rem rgba(0,0,0,0.3);
+    z-index: 1000;
+    max-width: 25rem;
+    width: 90%;
+}
+
+.card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-0.3125rem);
+    box-shadow: 0 0.625rem 1.25rem rgba(0,0,0,0.2);
+}
+
+.card-name {
+    font-size: 1.4rem;
+    font-weight: bold;
+    color: #2E7D32;
+    text-align: center;
+    line-height: 1.4;
+}
+
+.card-meaning {
+    font-size: 1rem;
+    color: #333;
+    text-align: center;
+    line-height: 1.5;
+}
+
+.btn {
+    transition: var(--transition);
+    border: none;
+    outline: none;
+}
+
+.btn:active {
+    transform: scale(0.98);
+}
+
+.points-display {
+    animation: pulse 2s infinite;
+}
+
+.hadith-container {
+    background: linear-gradient(135deg, #0c3b2e 0%, #1a5c48 100%);
+    border-radius: 1.25rem;
+    padding: 1.5625rem;
+    margin: 1.5625rem auto;
+    max-width: 43.75rem;
+    box-shadow: 0 0.625rem 1.875rem rgba(12, 59, 46, 0.3);
+    border: 0.125rem solid #2a8c6f;
+    position: relative;
+    overflow: hidden;
+}
+
+.hadith-container::before {
+    content: "";
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(42, 140, 111, 0.1) 1px, transparent 1px);
+    background-size: 1.875rem 1.875rem;
+    z-index: 0;
+}
+
+.hadith-header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.9375rem;
+    margin-bottom: 1.5625rem;
+    position: relative;
+    z-index: 1;
+}
+
+.hadith-header h2 {
+    color: #f1c40f;
+    font-size: 1.8rem;
+    font-weight: bold;
+    text-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.3);
+    margin: 0;
+}
+
+.icon-star {
+    color: #f1c40f;
+    font-size: 1.5rem;
+    animation: pulse 2s infinite;
+}
+
+.hadith-content {
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 0.9375rem;
+    padding: 1.875rem;
+    position: relative;
+    z-index: 1;
+    box-shadow: inset 0 0 1.25rem rgba(12, 59, 46, 0.1);
+}
+
+.quote-mark {
+    position: absolute;
+    font-size: 5rem;
+    color: #2a8c6f;
+    opacity: 0.3;
+    font-family: serif;
+    font-weight: bold;
+}
+
+.quote-mark.right {
+    top: 0.625rem;
+    right: 1.25rem;
+}
+
+.quote-mark.left {
+    bottom: 0.625rem;
+    left: 1.25rem;
+    transform: rotate(180deg);
+}
+
+.game-hadith {
+    font-size: 1.4rem;
+    line-height: 1.8;
+    color: #2c3e50;
+    text-align: center;
+    font-weight: 500;
+    margin: 0;
+    position: relative;
+    z-index: 2;
+}
+
+.highlight-text {
+    color: #0c3b2e;
+    font-weight: bold;
+    font-size: 1.5rem;
+    background: linear-gradient(120deg, rgba(241, 196, 15, 0.2) 0%, rgba(241, 196, 15, 0.1) 100%);
+    padding: 0.3125rem 0.9375rem;
+    border-radius: 0.625rem;
+    display: inline-block;
+    margin: 0.625rem 0;
+    border-right: 0.25rem solid #f1c40f;
+    border-left: 0.25rem solid #f1c40f;
+}
+
+.hadith-reference {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.625rem;
+    margin-top: 1.25rem;
+    color: #7f8c8d;
+    font-style: italic;
+}
+
+.icon-book {
+    color: #2a8c6f;
+}
+
+.hadith-footer {
+    margin-top: 1.5625rem;
+    display: flex;
+    justify-content: center;
+}
+
+.counter {
+    background: #f1c40f;
+    color: #0c3b2e;
+    padding: 0.75rem 1.5625rem;
+    border-radius: 3.125rem;
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    font-weight: bold;
+    box-shadow: 0 0.3125rem 0.9375rem rgba(241, 196, 15, 0.4);
+    animation: bounce 3s infinite;
+}
+
+.counter span {
+    font-size: 1.6rem;
+    font-weight: 900;
+}
+
+.counter small {
+    font-size: 0.9rem;
+    opacity: 0.9;
+}
+
+/* Animations */
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.6; }
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-0.3125rem); }
+}
